@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paw Match – Adoption Application</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='24' fill='%231a12cc'/%3E%3Cellipse cx='16' cy='12' rx='4' ry='5.5' fill='%23f0e6d5'/%3E%3Cellipse cx='32' cy='12' rx='4' ry='5.5' fill='%23f0e6d5'/%3E%3Cellipse cx='9' cy='21' rx='3.5' ry='5' fill='%23f0e6d5'/%3E%3Cellipse cx='39' cy='21' rx='3.5' ry='5' fill='%23f0e6d5'/%3E%3Cpath d='M24 19c-5.5 0-10 4-10 9 0 3.5 4.5 8 10 11 5.5-3 10-7.5 10-11 0-5-4.5-9-10-9z' fill='%23f0e6d5'/%3E%3Ccircle cx='24' cy='27' r='3.5' fill='%231a12cc'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="adoption.css">
+</head>
+<body>
+
+<div class="ov" id="ov"></div>
+
+<!-- NAV -->
+<nav aria-label="Main navigation">
+  <a href="index.html" class="logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <ellipse cx="11" cy="7"  rx="3"   ry="4.2"/>
+        <ellipse cx="21" cy="7"  rx="3"   ry="4.2"/>
+        <ellipse cx="5"  cy="14" rx="2.7" ry="3.7"/>
+        <ellipse cx="27" cy="14" rx="2.7" ry="3.7"/>
+        <path d="M16 12c-4.5 0-8 3.2-8 7.2 0 2.8 3.6 6.5 8 9.3 4.4-2.8 8-6.5 8-9.3 0-4-3.5-7.2-8-7.2z"/>
+        <circle cx="16" cy="19" r="2.5" fill="#1a12cc"/>
+      </svg>
+    </div>
+    <span class="logo-text">Paw<br>Match.</span>
+  </a>
+
+  <div class="sw" role="search">
+    <div class="sbar">
+      <svg class="sicon" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" fill="none"/>
+        <path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2"/>
+      </svg>
+      <input type="search" id="si" placeholder="Find your dog..." aria-label="Search" autocomplete="off">
+    </div>
+    <div class="sugg" id="sugg" role="listbox"></div>
+    <div class="lw">
+      <button class="btn-ic" id="lb" onclick="togLoc(event)" aria-label="Filter by location" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/></svg>
+      </button>
+      <div class="ldrop" id="loc-drop"></div>
+    </div>
+  </div>
+
+  <button class="btn-ab" onclick="window.location.href='index.html'">ABOUT</button>
+
+  <button class="btn-ic" aria-label="Saved dogs">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+  </button>
+
+  <div class="pw">
+    <button class="btn-ic" id="pb" onclick="togProf(event)" aria-label="Profile" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+    </button>
+    <nav class="pdrop" id="pdrop" role="menu">
+      <a href="#"             class="pitem">PERSONAL INFO</a>
+      <a href="#"             class="pitem">PAST APPLICATIONS</a>
+      <a href="adoption.html" class="pitem cur">NEW APPLICATION</a>
+      <a href="#"             class="pitem">VISIT LOCATIONS</a>
+      <a href="#"             class="pitem">SUPPORT / DONATE</a>
+    </nav>
+  </div>
+</nav>
+
+<a href="javascript:history.back()" class="back-link">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+  Back
+</a>
+
+<main class="apc">
+
+  <!-- SUCCESS BANNER -->
+  <div class="abanner abanner-ok" id="banner-ok" role="status" aria-live="polite">
+    <div class="abanner-icon">
+      <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+    </div>
+    <span>SUCCESS! WE'LL CONTACT YOU SHORTLY. CHECK YOUR PAST APPLICATIONS PAGE TO ACCESS COMMUNICATIONS ABOUT YOUR APPLICATION.</span>
+  </div>
+
+  <!-- ERROR BANNER -->
+  <div class="abanner abanner-err" id="banner-err" role="alert" aria-live="polite">
+    <div class="abanner-icon">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+    </div>
+    <span>PLEASE COMPLETE ALL HIGHLIGHTED FIELDS BEFORE PROCEEDING.</span>
+  </div>
+
+  <!-- FORM CARD -->
+  <div class="afc">
+    <form id="aform" novalidate>
+      <h1 class="aft">Adoption Application</h1>
+
+      <!-- DOG NAME -->
+      <div class="afg">
+        <p class="afl">Name of Dog</p>
+        <div class="dsel-wrap">
+          <button type="button" class="dsel-btn" id="dsel-btn"
+            onclick="togDSel(event)" aria-haspopup="listbox" aria-expanded="false">
+            <span id="dsel-lbl">AVAILABLE DOG'S NAME ...</span>
+            <span class="astar" id="dsel-star" aria-hidden="true">✱</span>
+          </button>
+          <div class="dsel-drop" id="dsel-drop" role="listbox"></div>
+        </div>
+      </div>
+
+      <hr class="adiv">
+
+      <!-- ADOPTER NAME -->
+      <div class="afg">
+        <p class="afl">Adopter's Name</p>
+        <div class="afr">
+          <div class="afi" id="w-fname">
+            <input type="text" id="fname" placeholder="FIRST ..." aria-label="First name" required>
+            <span class="astar" id="s-fname" aria-hidden="true">✱</span>
+          </div>
+          <div class="afi" id="w-lname">
+            <input type="text" id="lname" placeholder="LAST ..."  aria-label="Last name" required>
+            <span class="astar" id="s-lname" aria-hidden="true">✱</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CO-ADOPTER NAME (optional) -->
+      <div class="afg">
+        <p class="afl">Co-Adopter's Name <span class="opt-lbl">(OPTIONAL)</span></p>
+        <div class="afr">
+          <div class="afi"><input type="text" placeholder="FIRST ..." aria-label="Co-adopter first name"></div>
+          <div class="afi"><input type="text" placeholder="LAST ..."  aria-label="Co-adopter last name"></div>
+        </div>
+      </div>
+
+      <hr class="adiv">
+
+      <!-- ADDRESS -->
+      <div class="afg">
+        <p class="afl">Adopter's Address</p>
+        <div class="afr" style="margin-bottom:10px">
+          <div class="afi" id="w-street" style="flex:2">
+            <input type="text" id="street" placeholder="STREET ADDRESS ..." aria-label="Street" required>
+            <span class="astar" id="s-street" aria-hidden="true">✱</span>
+          </div>
+        </div>
+        <div class="afr">
+          <!-- State: dropdown with all AU states -->
+          <div class="afi" id="w-state">
+            <select id="state" aria-label="State" required onchange="onASel(this,'w-state','s-state')">
+              <option value="" disabled selected>STATE ...</option>
+              <option value="NSW">NSW</option>
+              <option value="VIC">VIC</option>
+              <option value="QLD">QLD</option>
+              <option value="WA">WA</option>
+              <option value="SA">SA</option>
+              <option value="TAS">TAS</option>
+              <option value="ACT">ACT</option>
+              <option value="NT">NT</option>
+            </select>
+            <span class="astar" id="s-state" aria-hidden="true">✱</span>
+          </div>
+          <div class="afi" id="w-post">
+            <input type="text" id="post" placeholder="POST CODE ..." aria-label="Post code" required>
+            <span class="astar" id="s-post" aria-hidden="true">✱</span>
+          </div>
+        </div>
+      </div>
+
+      <hr class="adiv">
+
+      <!-- EMAILS -->
+      <div class="afg">
+        <p class="afl">Adopter's Email</p>
+        <div class="afi" id="w-email" style="max-width:380px">
+          <input type="email" id="email" placeholder="EMAIL ..." aria-label="Email" required>
+          <span class="astar" id="s-email" aria-hidden="true">✱</span>
+        </div>
+      </div>
+      <div class="afg">
+        <p class="afl">Co-Adopter's Email <span class="opt-lbl">(OPTIONAL)</span></p>
+        <div class="afi" style="max-width:380px">
+          <input type="email" placeholder="EMAIL ..." aria-label="Co-adopter email">
+        </div>
+      </div>
+
+      <!-- PHONE -->
+      <div class="afg">
+        <p class="afl">Adopter's Phone Number</p>
+        <div class="afi" id="w-phone" style="max-width:280px">
+          <input type="tel" id="phone" placeholder="PHONE ..." aria-label="Phone" required>
+          <span class="astar" id="s-phone" aria-hidden="true">✱</span>
+        </div>
+      </div>
+
+      <hr class="adiv">
+
+      <!-- OTHER RESIDENTS -->
+      <div class="afg">
+        <p class="afl">Other Residents at Your Home</p>
+        <p class="afsl">Adults / Children</p>
+        <div class="ata"><textarea placeholder="OTHER RESIDENTS ..." aria-label="Other residents"></textarea></div>
+      </div>
+
+      <!-- OTHER PETS -->
+      <div class="afg">
+        <p class="afl">Other Pets You Have</p>
+        <p class="afsl">Birds / Cats / Dogs / Hamsters / Etc.</p>
+        <div class="ata"><textarea placeholder="OTHER PETS ..." aria-label="Other pets"></textarea></div>
+      </div>
+
+      <hr class="adiv">
+
+      <!-- HOME TYPE -->
+      <div class="afg">
+        <p class="afl">Your Home Type</p>
+        <div class="afi" id="w-home" style="max-width:280px">
+          <select id="home" aria-label="Home type" required onchange="onASel(this,'w-home','s-home')">
+            <option value="" disabled selected>SELECT ...</option>
+            <option value="apartment">APARTMENT</option>
+            <option value="house">HOUSE</option>
+            <option value="townhouse">TOWNHOUSE</option>
+            <option value="rural">RURAL PROPERTY</option>
+          </select>
+          <span class="astar" id="s-home" aria-hidden="true">✱</span>
+        </div>
+      </div>
+
+      <!-- WHY ADOPT -->
+      <div class="afg">
+        <p class="afl">Why Do You Want to Adopt This Dog?</p>
+        <div class="ata" id="w-why">
+          <textarea id="why" placeholder="TELL US ABOUT YOURSELF AND WHY YOU'D BE A GREAT MATCH ..."
+            aria-label="Why you want to adopt" style="min-height:90px" required
+            oninput="onATA(this,'w-why','s-why')"></textarea>
+        </div>
+        <span class="astar" id="s-why" style="margin-left:6px;margin-top:4px;display:block;font-size:11px" aria-hidden="true">✱ REQUIRED</span>
+      </div>
+
+      <!-- SUBMIT AREA -->
+      <div id="submit-area" style="text-align:center">
+        <button type="submit" class="sub-btn" id="sub-btn">APPLY!</button>
+        <!-- Success slide — shown on successful submit -->
+        <div class="success-slide" id="success-slide" role="status" aria-live="polite">
+          <div class="suc-icon">
+            <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+          </div>
+          <span>SUCCESS! WE'LL CONTACT YOU SHORTLY. CHECK YOUR PAST APPLICATIONS PAGE TO ACCESS COMMUNICATIONS.</span>
+        </div>
+      </div>
+
+    </form>
+  </div>
+</main>
+
+<script src="shared.js"></script>
+<script src="adoption.js"></script>
+</body>
+</html>
